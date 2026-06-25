@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>战斗属性</title>
+    <script type="text/javascript" src="http://lib.sinaapp.com/js/jquery/1.9.1/jquery-1.9.1.js"></script>
+</head>
+<style type="text/css">
+    *{padding: 0;margin: 0;}
+    .main{margin: 0 auto;padding-top: 5px;}
+    .login-box{margin-top: 5px; padding: 10px 10px 20px;}
+    .data-plus{width:30px;float:left;height:60px; line-height: 60px; font-weight: bold;color:#ff0000;}
+    .data-attr{}
+    .data-items {width: 150px; float: left;  margin:5px 0;/* height:60px;*/}
+    .data-items div{width: 150px;height:30px;line-height: 30px;}
+    .data-items input[type="text"]{width: 120px;height: 30px;border: 1px solid #cccccc; padding: 0 5px; color: #bbbbbb; font: 16px arial,sans-serif; margin-top: 2px}
+    .data-items input[type="checkbox"]{width: 20px;height: 30px;border: 1px solid #cccccc; padding: 0 5px; color: #bbbbbb; font: 16px arial,sans-serif; margin-top: 2px}
+    .data-items select{width: 100px;height: 30px;padding: 0 5px; font: 16px arial,sans-serif; margin-top: 2px}
+    .button{width: 80px;height: 30px;border: none; margin: 15px; padding: 0 5px; background-color: #2C94BB; color: #fff; font: 16px arial,sans-serif;}
+</style>
+<body>
+
+<div class="main" id="top">
+    <div class="login-box">
+            <div style="overflow: hidden; margin-top: 25px;">
+                <div class="data-items" style="width: 900px;">
+                    <div style="font-size: 20px; color: #2C94BB; width:600px;">(三分,两分,助攻,篮板,抢断,封盖,三分占比,罚球命中率)</div>
+                    <input type="button" value="增加" class="button" onclick="addNew();">
+                    <input type="button" value="删除" class="button" onclick="del();">
+                </div>
+            </div>
+            <div style="overflow: hidden">
+                <div class="data-items" style="width: 50px;"></div>
+                <div class="data-items" style="width: 50px;">
+                    <div>编号</div>
+                </div>
+                <div class="data-items">
+                    <div>卡牌ID</div>
+                </div>
+                <div class="data-items" style="width: 50px;">
+                    <div>升星</div>
+                </div>
+                <div class="data-items" style="width: 160px;">
+                    <div>专职</div>
+                </div>
+                <div class="data-items" style="width: 110px;">
+                    <div>天赋ID</div>
+                </div>
+                <div class="data-items" style="width: 180px;">
+                    <div>专精</div>
+                </div>
+                <div class="data-items" style="width: 215px;">
+                    <div>羁绊1</div>
+                </div>
+                <div class="data-items" style="width: 215px;">
+                    <div>羁绊2</div>
+                </div>
+                <div class="data-items" style="width: 120px;">
+                    <div>ok?</div>
+                </div>
+                <div class="data-items" style="width: 180px;">
+                    <div>6维属性</div>
+                </div>
+            </div>
+            <div>
+                <form class="ajax_form">
+                <div class="data-attr">
+                    <div style="overflow: hidden">
+                        <div class="data-items" style="width: 50px;">
+                            <input type="checkbox" name="data-count" disabled="true" />
+                        </div>
+                        <div id="data-num" class="data-items" style="width: 50px; padding-top: 9px;">1</div>
+                        <div class="data-items">
+                            <input type="text" value="" name="card_id"/>
+                        </div>
+                        <div class="data-items" style="width: 50px;">
+                            <select name="star" style="width: 40px;">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                        <div class="data-items" style="width: 160px;">
+                            <select name="duty_type" style="width: 45px;">
+                                <option value="0">类型</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                            <select name="duty_stage" style="width: 45px;">
+                                <option value="0">阶段</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                            <select name="duty_level" style="width: 45px;">
+                                <option value="0">等级</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                        <div class="data-items" style="width: 110px;">
+                            <select name="factor_id">
+                                <option value="0">无</option>
+                                <?php foreach ($factor_list as $id => $name) {?>
+                                <option value="<?php echo $id;?>"><?php echo $name;?></option>
+                                <?php } ?>
+                            </select>
+                        </div>
+                        <div class="data-items" style="width: 180px;">
+                            <input type="text" value="0,0,0,0,0,0" name="pt" style="width: 160px;"/>
+                        </div>
+                        <div class="data-items" style="width: 215px;">
+                            <select name="yoke_id_1" style="width: 160px;">
+                                <option value="0">无</option>
+                                <?php foreach ($yoke_list as $id => $name) {?>
+                                    <option value="<?php echo $id;?>"><?php echo $name;?></option>
+                                <?php } ?>
+                            </select>
+                            <select name="yoke_lv_1" style="width: 40px;">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                        <div class="data-items" style="width: 215px;">
+                            <select name="yoke_id_2" style="width: 160px;">
+                                <option value="0">无</option>
+                                <?php foreach ($yoke_list as $id => $name) {?>
+                                    <option value="<?php echo $id;?>"><?php echo $name;?></option>
+                                <?php } ?>
+                            </select>
+                            <select name="yoke_lv_2" style="width: 40px;">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                        <div class="data-items" style="width: 120px;">
+                            <a href="#" class="button" name="1" id="btn-submit-1" onclick="createAttr(this.name)">生成属性</a>
+                        </div>
+                        <div class="data-items">
+                            <input type="text" value="0,0,0,0,0,0" name="attr" id="attr-id-1" style="width: 180px;border: 1px solid #ff0000;"/>
+                        </div>
+                    </div>
+                </div>
+                </form>
+            </div>
+    </div>
+</div>
+
+</body>
+</html>
+
+<script type="text/javascript">
+    var new_row_count = 0;
+    var row_count = 1;
+    var index = 0;
+    function addNew()
+    {
+        new_row_count = row_count + 1;
+        var tb = $('.data-attr:eq(0)');
+        var new_tb = tb.parent().clone();
+        new_tb.find("#data-num").html(new_row_count);
+        new_tb.find('input[name="data-count"]').attr("disabled",false);
+        // new_tb.find("#attr-id-1").val("0,0,0,0,0,0");
+        new_tb.find("#attr-id-1").css("border", "1px solid #ff0000");
+        new_tb.find("#attr-id-1").attr("id","attr-id-"+new_row_count);
+        new_tb.find("#btn-submit-1").attr("name",new_row_count);
+        new_tb.find("#btn-submit-1").attr("id","btn-submit-"+new_row_count);
+        tb.parent().parent().append(new_tb);
+        row_count++;
+    }
+    function del()
+    {
+        $('input[name="data-count"]:checked').each(function(){
+            $(this).parent().parent().parent().parent().remove();
+            row_count = 0;
+            $('.data-attr').each(function() {
+                row_count++;
+                $(this).find("#data-num").html(row_count);
+            });
+        });
+    }
+    function createAttr(id) {
+        if(id < 1) {
+            return false;
+        }
+
+        index = id - 1;
+
+        var data = new FormData($(".ajax_form")[index]);
+        $.ajax({
+            type: 'POST',
+            dataType: 'html',
+            processData: false, // 告诉jquery不要处理数据
+            contentType: false, // 告诉jquery不要设置contentType
+            data: data,
+            url: '/fight/attr',
+            success: function(html, textStatus, xhr) {
+                $('#attr-id-'+id).val(html);
+                $('#attr-id-'+id).css("border", "1px solid #2C94BB");
+            },
+            error: function(xhr, textStatus, errorThrown) {}
+        });
+    }
+</script>

@@ -1,0 +1,302 @@
+// 指定的当前proto语法的版本
+syntax = "proto3";
+// option go_package = "path;name"; path 表示生成的go文件的存放地址，会自动生成目录
+// name 表示生成的go文件所属的包名
+option go_package = "./pb/;pb";
+// 指定生成出来的文件的package
+package pb;
+
+//定义服务
+service Greeter {
+  // 请求战斗
+  rpc FightGreeter (FightRequest) returns (FightResponse) {}
+  rpc FightChannelGreeter (FightRequest) returns (FightResponse) {}
+}
+
+//请求消息
+message FightRequest {
+  FightTeam host_team = 1;
+  FightTeam guest_team = 2;
+  uint32    fight_type = 3;
+  uint32    fight_stage = 4;
+  uint64    match_id = 5;
+  bool      cache_only = 6;
+  //保护 0=不保护 1=保护主队 2=保护客队
+  uint32   protect_side = 7;
+  //保护最大比赛场次
+  uint32   protect_num = 8;
+  //保护 0=不保护 >0 保护分差(<=此分差即可)
+  uint32   protect_diffscore = 9;
+  uint32 player_id = 10;
+}
+
+//卡牌技能
+message CardSkill {
+  uint32 id = 1;
+  uint32 skill_id = 2;
+  uint32 advance_level = 3;
+  uint32 intensify_level = 4;
+  repeated uint32 sub_buff_ids = 5;
+}
+
+//卡牌特性槽（战斗入参/战报透传）
+message CardFeatureInfo {
+  uint32 feature_id = 1;
+  optional uint32 stage_level = 2;
+  optional uint32 level = 3;
+  uint32 pos = 4;
+  repeated uint32 feature_attr_ids = 5;
+  // 卡牌特性是否在本场战斗中生效（0=不生效 1=生效），用于战斗入参/战报透传
+  uint32 card_enabled = 6;
+}
+
+//卡牌属性
+message CardInfo {
+  uint32 pcid = 1;
+  uint32 card_id = 2;
+  uint32 height = 3;
+
+  uint32 two_points = 4;
+  uint32 three_points = 5;
+  uint32 assists = 6;
+  uint32 rebounds = 7;
+  uint32 steals = 8;
+  uint32 blocks = 9;
+
+  //两分精度
+  uint32 two_points_accuracy  = 10;
+  //三分精度
+  uint32 three_points_accuracy = 11;
+  //罚球精度
+  uint32 free_throw_accuracy = 12;
+  //对位防守
+  uint32 cp_defense = 13;
+  //传球倾向
+  uint32 pass = 14;
+  //侵略(犯规)
+  uint32 aggress = 15;
+  //卡牌名称
+  string card_name = 16;
+  //巨星时刻
+  uint32 giant_moment = 17;
+  //体力
+  uint32 power = 18;
+  //体力分布
+  string power_dist = 19;
+  //设定球员本场出场秒数
+  uint32 set_played_seconds = 20;
+
+  reserved 22 to 39;
+
+  //卡牌进入战斗的初始位置(0-9)
+  uint32 match_position = 40;
+
+  //卡牌外观相关处理
+  uint32 star = 41;
+  uint32 level = 42;
+  uint32 ability = 43;
+  string duty_ids = 44;
+  map <string, CardSkill> skill = 45;
+  uint32 yoke_level_id = 46;
+  uint32 skin_id = 47;
+  int64 skin_time = 48;
+  int64 show_quality = 49;
+
+  reserved 50 to 60;
+
+  repeated CardFeatureInfo feature_info = 61;
+}
+
+message CardMatch {
+  //DataPoint id：数据节点id
+  uint32 dp = 1;
+  //得分(Points)
+  uint32 p = 2;
+  //position(初始位置)
+  uint32 ps = 3;
+  //罚球命中次数(Free_throw_hit_times)
+  uint32 fht = 4;
+  //罚球出手次数(Free_throw_times)
+  uint32 ft = 5;
+  //2分命中次数(Two_points_hit_times)
+  uint32 twht = 6;
+  //2分出手次数(Two_points_times)
+  uint32 twt = 7;
+  //3分命中次数(Three_points_hit_times)
+  uint32 thht = 8;
+  //3分出手次数(Three_points_times)
+  uint32 tht = 9;
+  //助攻次数(Assists_times)
+  uint32 at = 10;
+  //封盖次数(Blocks_times)
+  uint32 bt = 11;
+  //犯规次数(Foul_times)
+  uint32 fot = 12;
+  //失误次数(Turn_over_times)
+  uint32 tt = 13;
+  //抢断次数(Steals_times)
+  uint32 st = 14;
+  //篮板次数(Rebounds_times)
+  uint32 rt = 15;
+  //进攻篮板(Off_rebounds_times)
+  uint32 oft = 16;
+  //防守篮板(Def_rebounds_times)
+  uint32 det = 17;
+  //总出场秒数*10(Seconds_played)
+  uint32 sp = 18;
+  //在场期间本队得分
+  uint32 pt = 19;
+  //在场期间其他队得分
+  uint32 po = 20;
+  //出场次数(替补球员使用)(Games_times)
+  uint32 gt = 21;
+  //陷入犯规麻烦的结束时间(比赛节数)（Four_trouble_end_period）
+  uint32 ftp = 22;
+  //陷入犯规麻烦的结束时间(本节剩余时间)(Four_trouble_end_period_left_seconds)秒数*10
+  uint32 ftes = 23;
+  //场上场下标记 0=从未上场 1=场上 2=场下
+  uint32 of = 24;
+}
+
+message TeamMatch {
+  //得分(Points)
+  uint32 p = 1;
+  //罚球命中次数(Free_throw_hit_times)
+  uint32 fht = 2;
+  //罚球出手次数(Free_throw_times)
+  uint32 ft = 3;
+  //2分命中次数(Two_points_hit_times)
+  uint32 twht = 4;
+  //2分出手次数(Two_points_times)
+  uint32 twt = 5;
+  //3分命中次数(Three_points_hit_times)
+  uint32 thht = 6;
+  //3分出手次数(Three_points_times)
+  uint32 tht = 7;
+  //助攻次数(Assists_times)
+  uint32 at = 8;
+  //封盖次数(Blocks_times)
+  uint32 bt = 9;
+  //犯规次数(Foul_times)
+  uint32 fot = 10;
+  //失误次数(Turn_over_times)
+  uint32 tt = 11;
+  //抢断次数(Steals_times)
+  uint32 st = 12;
+  //篮板次数(Rebounds_times)
+  uint32 rt = 13;
+  //进攻篮板(Off_rebounds_times)
+  uint32 oft = 14;
+  //防守篮板(Def_rebounds_times)
+  uint32 det = 15;
+  //最大领先分数(max_ahead)
+  uint32 ma = 16;
+  //内线得分(innerside_score)(篮下类型得分 和 灌篮类型得分)
+  uint32 is = 17;
+  //替补球员得分之和(bench_score)
+  uint32 bs = 18;
+  //利用对手失误得分(use_error_score)
+  uint32 ues = 19;
+  //快攻得分(fast_attack_score)
+  uint32 fas = 20;
+  //二次进攻攻得分(second_attack_score)
+  uint32 sas = 21;
+}
+
+message ShowTeamTitle {
+  uint32 id = 1;
+  int64 valid_time = 2;
+}
+
+message ShowTeam {
+  uint32 server_id = 1;
+  uint32 team_id = 2;
+  string user_code = 3;
+  string name = 4;
+  string image = 5;
+  uint32 team_ability = 6;
+  uint32 original_team_ability = 7;
+  uint32 giant_moment_card_id = 8;
+  uint32 division = 9;
+  uint32 rank = 10;
+  bool is_robot = 11;
+  repeated ShowTeamTitle titles = 12;
+  uint32 giant_moment_card_skin_id = 13;
+  uint32 giant_moment_card_skin_time = 14;
+  uint32 floor_id = 15;
+  bool is_floor_new = 16;
+  uint32 offense_tactic = 17;
+  uint32 offense_tactic_level = 18;
+  uint32 defense_tactic = 19;
+  uint32 defense_tactic_level = 20;
+}
+
+message FightTeam {
+  uint32 player_id = 1;
+  uint32 team_id = 2;
+  string team_name = 3;
+  repeated CardInfo init_card_list = 4;
+  //战术风格{"1":1,"2":3,"3":5,"4":7}
+  string tactics_style = 5;
+  ShowTeam show_team = 6;
+  FightCoach coach = 7;
+}
+
+// 响应消息
+message FightResponse {
+  string reply = 1;
+}
+
+message FightCoach {
+  uint32 three_points = 1;
+  uint32 two_points = 2;
+  uint32 assists = 3;
+  uint32 rebounds = 4;
+  uint32 steals = 5;
+  uint32 blocks = 6;
+  uint32 two_points_accuracy = 7;
+  uint32 three_points_accuracy = 8;
+  uint32 cp_defense = 9;
+  uint32 pass = 10;
+  uint32 ability = 11;
+  uint32 add_free_throw_accuracy = 12;
+  uint32 add_power = 13;
+  uint32 attack_type = 14;
+  float restraint = 15;
+  bool is_restraint = 16;
+  float offense_addition = 17;
+  float defense_addition = 18;
+  map <uint32, FightCoachPos> coach_poss = 31;
+  map <uint32, FightCoachCard> coach_cards = 32;
+}
+
+message FightCoachPos {
+  uint32 cards_id = 1;
+  float offense_addition = 2;
+  float defense_addition = 3;
+}
+
+message FightCoachCard {
+  uint32 three_points = 1;
+  uint32 two_points = 2;
+  uint32 assists = 3;
+  uint32 rebounds = 4;
+  uint32 steals = 5;
+  uint32 blocks = 6;
+  uint32 two_points_accuracy = 7;
+  uint32 three_points_accuracy = 8;
+  uint32 cp_defense = 9;
+  uint32 pass = 10;
+  uint32 ability = 11;
+  uint32 card_id = 12;
+  uint32 star = 13;
+  uint32 level = 14;
+  map <string, FightCoachBadge> coach_badges = 15;
+}
+
+message FightCoachBadge {
+  uint32 id = 1;
+  uint32 badge_id = 2;
+  uint32 level = 3;
+  string additional_buffs = 4;
+}

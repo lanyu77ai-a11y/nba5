@@ -1,0 +1,42 @@
+{
+	"openapi": "3.0.3",
+	"info": {
+		"title": "单接口导入",
+		"version": "1.0.0"
+	},
+	"paths": {
+		"/aaaaaa/bbbbbb": {
+			"post": {
+				"tags": ["cccccc"],
+				"summary": "dddddd",
+				"operationId": "eeeeee",
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"required": ["username", "password"],
+								"properties": {
+									"username": {
+										"type": "string",
+										"description": "用户名"
+									},
+									"password": {
+										"type": "string",
+										"description": "密码"
+									}
+								}
+							}
+						},
+						"responses": {
+							"200": {
+								"description": "成功"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

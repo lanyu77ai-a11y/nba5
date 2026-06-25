@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>战斗模拟</title>
+    <script type="text/javascript" src="http://lib.sinaapp.com/js/jquery/1.9.1/jquery-1.9.1.js"></script>
+</head>
+<style type="text/css">
+    *{padding: 0;margin: 0;}
+    .main{margin: 0 auto;padding-top: 5px;}
+    .login-box{margin-top: 5px; padding: 10px 10px 20px;}
+    .data-plus{width:30px;float:left;height:60px; line-height: 60px; font-weight: bold;color:#ff0000;}
+    .data-attr{}
+    .data-items {width: 180px; float: left;  margin:5px 0;/* height:60px;*/}
+    .data-items div{width: 180px;height:30px;line-height: 30px;}
+    .data-items input[type="text"]{width: 160px;height: 30px;border: 1px solid #cccccc; padding: 0 5px; color: #bbbbbb; font: 16px arial,sans-serif; margin-top: 2px}
+    .data-items input[type="checkbox"]{width: 20px;height: 30px;border: 1px solid #cccccc; padding: 0 5px; color: #bbbbbb; font: 16px arial,sans-serif; margin-top: 2px}
+    .button{width: 80px;height: 30px;border: none; margin: 15px; padding: 0 5px; background-color: #2C94BB; color: #fff; font: 16px arial,sans-serif;}
+</style>
+<body>
+
+<div class="main" id="top">
+    <div class="login-box">
+        <form class="ajax_form" style="width: 100%;">
+            <div>
+                <div class="data-attr">
+                    <div style="overflow: hidden">
+                        <div style="overflow: hidden; padding: 1px;">
+                            <div class="data-items" style="width: 50px;">
+                                <input type="checkbox" name="data-join[]" value="1" checked="checked" />
+                            </div>
+                            <div name="data-num" class="data-items" style="width: 50px; padding-top: 9px;">勇士</div>
+                        </div>
+                        <div style="overflow: hidden; padding: 5px;">
+                            <div class="data-items" style="width: 150px;">
+                                    <div>卡牌id</div>
+                                    <div>姓名</div>
+                                    <div>2分</div>
+                                    <div>3分</div>
+                                    <div>助攻</div>
+                                    <div>篮板</div>
+                                    <div>抢断</div>
+                                    <div>封盖</div>
+                                    <div>2分精度</div>
+                                    <div>3分精度</div>
+                                    <div>防守</div>
+                                    <div>传球</div>
+                                    <div>身高</div>
+                                    <div>出场时间</div>
+                                    <div>罚球精度</div>
+                                    <div>侵略性</div>
+                                    <div>巨星时刻</div>
+                            </div>
+
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="1号位卡牌id" value="10005" name="card_id_1[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="1号位姓名" value="库里" name="name_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位2分" value="85" name="two_points_1[]" style="width: 100px;"/>
+                                </div>
+
+                                <div >
+                                    <input type="text" title="1号位3分" value="99" name="three_points_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位助攻" value="91" name="assists_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位篮板" value="71" name="rebounds_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位抢断" value="91" name="steals_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位封盖" value="65" name="blocks_1[]" style="width: 100px;"/>
+                                </div>
+
+                                <div >
+                                    <input type="text" title="1号位2分精度" value="97" name="two_points_accuracy_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位3分精度" value="99" name="three_points_accuracy_1[]" style="width: 100px;"/>
+                                </div>
+
+                                <div >
+                                    <input type="text" title="1号位防守" value="81" name="cp_defense_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位传球" value="90" name="pass_1[]" style="width: 100px;"/>
+                                </div>
+
+                                <div >
+                                    <input type="text" title="1号位身高" value="188" name="height_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位出场时间" value="36" name="power_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位罚球精度" value="93" name="free_throw_accuracy_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位侵略性" value="75" name="aggress_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位巨星时刻" value="95" name="giant_moment_1[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="2号位卡牌id" value="10064" name="card_id_2[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="2号位姓名" value="汤普森" name="name_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位2分" value="82" name="two_points_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位3分" value="95" name="three_points_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位助攻" value="74" name="assists_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位篮板" value="70" name="rebounds_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位抢断" value="78" name="steals_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位封盖" value="81" name="blocks_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位2分精度" value="90" name="two_points_accuracy_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位3分精度" value="95" name="three_points_accuracy_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位防守" value="90" name="cp_defense_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位传球" value="72" name="pass_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位身高" value="201" name="height_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位出场时间" value="36" name="power_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位罚球精度" value="88" name="free_throw_accuracy_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位侵略性" value="82" name="aggress_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位巨星时刻" value="93" name="giant_moment_2[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="3号位卡牌id" value="10035" name="card_id_3[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="3号位姓名" value="维金斯" name="name_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位2分" value="88" name="two_points_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位3分" value="74" name="three_points_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位助攻" value="81" name="assists_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位篮板" value="85" name="rebounds_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位抢断" value="75" name="steals_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位封盖" value="91" name="blocks_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位2分精度" value="86" name="two_points_accuracy_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位3分精度" value="81" name="three_points_accuracy_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位防守" value="91" name="cp_defense_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位传球" value="75" name="pass_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位身高" value="201" name="height_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位出场时间" value="36" name="power_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位罚球精度" value="75" name="free_throw_accuracy_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位侵略性" value="75" name="aggress_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位巨星时刻" value="85" name="giant_moment_3[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="4号位卡牌id" value="10072" name="card_id_4[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="4号位姓名" value="格林" name="name_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位2分" value="75" name="two_points_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位3分" value="55" name="three_points_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位助攻" value="90" name="assists_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位篮板" value="90" name="rebounds_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位抢断" value="87" name="steals_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位封盖" value="80" name="blocks_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位2分精度" value="75" name="two_points_accuracy_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位3分精度" value="64" name="three_points_accuracy_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位防守" value="99" name="cp_defense_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位传球" value="90" name="pass_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位身高" value="198" name="height_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位出场时间" value="36" name="power_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位罚球精度" value="70" name="free_throw_accuracy_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位侵略性" value="90" name="aggress_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位巨星时刻" value="65" name="giant_moment_4[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="5号位卡牌id" value="10170" name="card_id_5[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="5号位姓名" value="卢尼" name="name_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位2分" value="71" name="two_points_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位3分" value="45" name="three_points_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位助攻" value="76" name="assists_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位篮板" value="95" name="rebounds_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位抢断" value="63" name="steals_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位封盖" value="85" name="blocks_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位2分精度" value="75" name="two_points_accuracy_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位3分精度" value="40" name="three_points_accuracy_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位防守" value="86" name="cp_defense_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位传球" value="61" name="pass_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位身高" value="206" name="height_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位出场时间" value="36" name="power_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位罚球精度" value="78" name="free_throw_accuracy_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位侵略性" value="60" name="aggress_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位巨星时刻" value="40" name="giant_moment_5[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="6号位卡牌id" value="10085" name="card_id_6[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="6号位姓名" value="普尔" name="name_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位2分" value="78" name="two_points_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位3分" value="85" name="three_points_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位助攻" value="73" name="assists_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位篮板" value="70" name="rebounds_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位抢断" value="62" name="steals_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位封盖" value="51" name="blocks_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位2分精度" value="81" name="two_points_accuracy_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位3分精度" value="77" name="three_points_accuracy_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位防守" value="53" name="cp_defense_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位传球" value="75" name="pass_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位身高" value="198" name="height_6[]" style="width: 160px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位出场时间" value="12" name="power_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位罚球精度" value="88" name="free_throw_accuracy_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位侵略性" value="61" name="aggress_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位巨星时刻" value="72" name="giant_moment_6[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="7号位卡牌id" value="100064" name="card_id_7[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="7号位姓名" value="佩顿" name="name_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位2分" value="81" name="two_points_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位3分" value="74" name="three_points_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位助攻" value="63" name="assists_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位篮板" value="72" name="rebounds_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位抢断" value="81" name="steals_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位封盖" value="81" name="blocks_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位2分精度" value="82" name="two_points_accuracy_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位3分精度" value="75" name="three_points_accuracy_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位防守" value="90" name="cp_defense_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位传球" value="52" name="pass_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位身高" value="195" name="height_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位出场时间" value="12" name="power_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位罚球精度" value="75" name="free_throw_accuracy_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位侵略性" value="75" name="aggress_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位巨星时刻" value="40" name="giant_moment_7[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="8号位卡牌id" value="10229" name="card_id_8[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="8号位姓名" value="库明加" name="name_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位2分" value="73" name="two_points_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位3分" value="78" name="three_points_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位助攻" value="61" name="assists_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位篮板" value="74" name="rebounds_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位抢断" value="62" name="steals_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位封盖" value="76" name="blocks_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位2分精度" value="76" name="two_points_accuracy_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位3分精度" value="72" name="three_points_accuracy_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位防守" value="78" name="cp_defense_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位传球" value="60" name="pass_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位身高" value="203" name="height_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位出场时间" value="12" name="power_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位罚球精度" value="78" name="free_throw_accuracy_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位侵略性" value="73" name="aggress_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位巨星时刻" value="50" name="giant_moment_8[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="9号位卡牌id" value="10333" name="card_id_9[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="9号位姓名" value="穆迪" name="name_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位2分" value="72" name="two_points_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位3分" value="74" name="three_points_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位助攻" value="70" name="assists_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位篮板" value="65" name="rebounds_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位抢断" value="70" name="steals_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位封盖" value="74" name="blocks_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位2分精度" value="72" name="two_points_accuracy_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位3分精度" value="78" name="three_points_accuracy_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位防守" value="81" name="cp_defense_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位传球" value="62" name="pass_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位身高" value="201" name="height_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位出场时间" value="12" name="power_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位罚球精度" value="81" name="free_throw_accuracy_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位侵略性" value="68" name="aggress_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位巨星时刻" value="51" name="giant_moment_9[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="10号位卡牌id" value="10147" name="card_id_10[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="10号位姓名" value="迪文琴佐" name="name_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位2分" value="78" name="two_points_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位3分" value="71" name="three_points_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位助攻" value="78" name="assists_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位篮板" value="74" name="rebounds_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位抢断" value="71" name="steals_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位封盖" value="62" name="blocks_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位2分精度" value="77" name="two_points_accuracy_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位3分精度" value="80" name="three_points_accuracy_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位防守" value="85" name="cp_defense_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位传球" value="71" name="pass_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位身高" value="201" name="height_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位出场时间" value="12" name="power_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位罚球精度" value="83" name="free_throw_accuracy_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位侵略性" value="70" name="aggress_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位巨星时刻" value="62" name="giant_moment_10[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <div>
+                <div class="data-attr">
+                    <div style="overflow: hidden">
+                        <div style="overflow: hidden; padding: 5px;">
+                            <div class="data-items" style="width: 50px;">
+                                <input type="checkbox" name="data-join[]" value="2" checked="checked" />
+                            </div>
+                            <div name="data-num" class="data-items" style="width: 50px; padding-top: 9px;">太阳</div>
+                        </div>
+                        <div style="overflow: hidden; padding: 5px;">
+                            <div class="data-items" style="width: 150px;">
+                                <div>卡牌id</div>
+                                <div>姓名</div>
+                                <div>2分</div>
+                                <div>3分</div>
+                                <div>助攻</div>
+                                <div>篮板</div>
+                                <div>抢断</div>
+                                <div>封盖</div>
+                                <div>2分精度</div>
+                                <div>3分精度</div>
+                                <div>防守</div>
+                                <div>传球</div>
+                                <div>身高</div>
+                                <div>出场时间</div>
+                                <div>罚球精度</div>
+                                <div>侵略性</div>
+                                <div>巨星时刻</div>
+                            </div>
+
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="1号位卡牌id" value="10047" name="card_id_1[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="1号位姓名" value="保罗" name="name_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位2分" value="86" name="two_points_1[]" style="width: 100px;"/>
+                                </div>
+
+                                <div >
+                                    <input type="text" title="1号位3分" value="75" name="three_points_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位助攻" value="97" name="assists_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位篮板" value="71" name="rebounds_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位抢断" value="94" name="steals_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位封盖" value="65" name="blocks_1[]" style="width: 100px;"/>
+                                </div>
+
+                                <div >
+                                    <input type="text" title="1号位2分精度" value="90" name="two_points_accuracy_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位3分精度" value="76" name="three_points_accuracy_1[]" style="width: 100px;"/>
+                                </div>
+
+                                <div >
+                                    <input type="text" title="1号位防守" value="88" name="cp_defense_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位传球" value="98" name="pass_1[]" style="width: 100px;"/>
+                                </div>
+
+                                <div >
+                                    <input type="text" title="1号位身高" value="183" name="height_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位出场时间" value="36" name="power_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位罚球精度" value="84" name="free_throw_accuracy_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位侵略性" value="85" name="aggress_1[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="1号位巨星时刻" value="85" name="giant_moment_1[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="2号位卡牌id" value="10012" name="card_id_2[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="2号位姓名" value="布克" name="name_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位2分" value="95" name="two_points_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位3分" value="84" name="three_points_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位助攻" value="85" name="assists_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位篮板" value="72" name="rebounds_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位抢断" value="74" name="steals_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位封盖" value="74" name="blocks_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位2分精度" value="91" name="two_points_accuracy_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位3分精度" value="88" name="three_points_accuracy_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位防守" value="75" name="cp_defense_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位传球" value="85" name="pass_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位身高" value="196" name="height_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位出场时间" value="36" name="power_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位罚球精度" value="80" name="free_throw_accuracy_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位侵略性" value="75" name="aggress_2[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="2号位巨星时刻" value="95" name="giant_moment_2[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="3号位卡牌id" value="10006" name="card_id_3[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="3号位姓名" value="杜兰特" name="name_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位2分" value="97" name="two_points_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位3分" value="82" name="three_points_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位助攻" value="75" name="assists_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位篮板" value="87" name="rebounds_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位抢断" value="77" name="steals_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位封盖" value="81" name="blocks_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位2分精度" value="92" name="two_points_accuracy_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位3分精度" value="84" name="three_points_accuracy_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位防守" value="83" name="cp_defense_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位传球" value="75" name="pass_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位身高" value="208" name="height_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位出场时间" value="36" name="power_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位罚球精度" value="88" name="free_throw_accuracy_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位侵略性" value="78" name="aggress_3[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="3号位巨星时刻" value="95" name="giant_moment_3[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="4号位卡牌id" value="10185" name="card_id_4[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="4号位姓名" value="克雷格" name="name_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位2分" value="74" name="two_points_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位3分" value="67" name="three_points_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位助攻" value="64" name="assists_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位篮板" value="78" name="rebounds_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位抢断" value="71" name="steals_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位封盖" value="75" name="blocks_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位2分精度" value="70" name="two_points_accuracy_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位3分精度" value="65" name="three_points_accuracy_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位防守" value="80" name="cp_defense_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位传球" value="71" name="pass_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位身高" value="201" name="height_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位出场时间" value="36" name="power_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位罚球精度" value="69" name="free_throw_accuracy_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位侵略性" value="80" name="aggress_4[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="4号位巨星时刻" value="51" name="giant_moment_4[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="5号位卡牌id" value="10084" name="card_id_5[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="5号位姓名" value="艾顿" name="name_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位2分" value="85" name="two_points_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位3分" value="63" name="three_points_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位助攻" value="74" name="assists_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位篮板" value="91" name="rebounds_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位抢断" value="65" name="steals_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位封盖" value="85" name="blocks_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位2分精度" value="87" name="two_points_accuracy_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位3分精度" value="65" name="three_points_accuracy_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位防守" value="86" name="cp_defense_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位传球" value="74" name="pass_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位身高" value="211" name="height_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位出场时间" value="36" name="power_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位罚球精度" value="75" name="free_throw_accuracy_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位侵略性" value="65" name="aggress_5[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="5号位巨星时刻" value="63" name="giant_moment_5[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="6号位卡牌id" value="10019" name="card_id_6[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="6号位姓名" value="福克斯" name="name_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位2分" value="88" name="two_points_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位3分" value="85" name="three_points_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位助攻" value="86" name="assists_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位篮板" value="81" name="rebounds_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位抢断" value="90" name="steals_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位封盖" value="81" name="blocks_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位2分精度" value="92" name="two_points_accuracy_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位3分精度" value="85" name="three_points_accuracy_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位防守" value="86" name="cp_defense_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位传球" value="90" name="pass_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位身高" value="191" name="height_6[]" style="width: 160px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位出场时间" value="12" name="power_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位罚球精度" value="78" name="free_throw_accuracy_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位侵略性" value="75" name="aggress_6[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="6号位巨星时刻" value="95" name="giant_moment_6[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="7号位卡牌id" value="10131" name="card_id_7[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="7号位姓名" value="赫尔特" name="name_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位2分" value="82" name="two_points_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位3分" value="90" name="three_points_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位助攻" value="81" name="assists_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位篮板" value="75" name="rebounds_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位抢断" value="78" name="steals_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位封盖" value="72" name="blocks_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位2分精度" value="85" name="two_points_accuracy_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位3分精度" value="90" name="three_points_accuracy_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位防守" value="80" name="cp_defense_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位传球" value="80" name="pass_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位身高" value="200" name="height_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位出场时间" value="12" name="power_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位罚球精度" value="80" name="free_throw_accuracy_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位侵略性" value="75" name="aggress_7[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="7号位巨星时刻" value="60" name="giant_moment_7[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="8号位卡牌id" value="10026" name="card_id_8[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="8号位姓名" value="默里" name="name_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位2分" value="85" name="two_points_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位3分" value="81" name="three_points_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位助攻" value="65" name="assists_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位篮板" value="81" name="rebounds_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位抢断" value="74" name="steals_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位封盖" value="72" name="blocks_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位2分精度" value="87" name="two_points_accuracy_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位3分精度" value="88" name="three_points_accuracy_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位防守" value="80" name="cp_defense_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位传球" value="65" name="pass_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位身高" value="203" name="height_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位出场时间" value="12" name="power_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位罚球精度" value="76" name="free_throw_accuracy_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位侵略性" value="80" name="aggress_8[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="8号位巨星时刻" value="75" name="giant_moment_8[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="9号位卡牌id" value="10057" name="card_id_9[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="9号位姓名" value="巴恩斯" name="name_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位2分" value="81" name="two_points_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位3分" value="80" name="three_points_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位助攻" value="77" name="assists_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位篮板" value="85" name="rebounds_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位抢断" value="74" name="steals_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位封盖" value="76" name="blocks_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位2分精度" value="80" name="two_points_accuracy_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位3分精度" value="83" name="three_points_accuracy_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位防守" value="89" name="cp_defense_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位传球" value="75" name="pass_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位身高" value="203" name="height_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位出场时间" value="12" name="power_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位罚球精度" value="85" name="free_throw_accuracy_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位侵略性" value="75" name="aggress_9[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="9号位巨星时刻" value="70" name="giant_moment_9[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+                            <div class="data-items" style="width: 150px;">
+                                <div>
+                                    <input type="text" title="10号位卡牌id" value="10025" name="card_id_10[]" style="width: 100px;"/>
+                                </div>
+                                <div>
+                                    <input type="text" title="10号位姓名" value="萨博尼斯" name="name_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位2分" value="90" name="two_points_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位3分" value="70" name="three_points_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位助攻" value="87" name="assists_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位篮板" value="95" name="rebounds_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位抢断" value="80" name="steals_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位封盖" value="81" name="blocks_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位2分精度" value="92" name="two_points_accuracy_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位3分精度" value="72" name="three_points_accuracy_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位防守" value="88" name="cp_defense_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位传球" value="95" name="pass_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位身高" value="216" name="height_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位出场时间" value="12" name="power_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位罚球精度" value="75" name="free_throw_accuracy_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位侵略性" value="80" name="aggress_10[]" style="width: 100px;"/>
+                                </div>
+                                <div >
+                                    <input type="text" title="10号位巨星时刻" value="80" name="giant_moment_10[]" style="width: 100px;"/>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+            <div style="overflow: hidden; margin-top: 25px;">
+                <div class="data-items" style="width: 500px;">
+                    <div style="font-size: 20px; color: #2C94BB;">测试比赛场次</div>
+                </div>
+            </div>
+            <div style="overflow: hidden">
+                <div class="data-items" style="width: 120px;">
+                    <div>数量</div>
+                    <input type="text" value="1" name="match_times" id="match_times" style="width: 80px;"/>
+                </div>
+            </div>
+            <div>
+                <input type="button" id="btn_submit" class="button" value="确定"/>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="result" style="display: none; padding-top: 20px; padding-bottom: 20px; padding-left: 10px;">
+    <div id="html" style="font-size: 15px;"></div>
+    <div><a href="#top">返回顶部</a></div>
+</div>
+
+</body>
+</html>
+
+<script type="text/javascript">
+    var row_count = 1;
+    function addNew()
+    {
+        var tb = $('.data-attr:eq(0)');
+        var new_tb = tb.clone();
+        new_tb.find('div[name="data-num"]').html(row_count+1);
+        //new_tb.find('input[name="data-count"]').attr("disabled",false);
+        var data_join = new_tb.find('input[name="data-join[]"]');
+        data_join.prop("checked", true);
+        data_join.val(row_count+1);
+        new_tb.find('input[name="intro[]"]').val("");
+        tb.parent().append(new_tb);
+        row_count++;
+    }
+    /*function del()
+    {
+        $('input[name="data-count"]:checked').each(function(){
+            $(this).parent().parent().parent().remove();
+            row_count = 0;
+            $('.data-attr').each(function() {
+                row_count++;
+                $(this).find('div[name="data-num"]').html(row_count);
+            });
+        });
+    }*/
+
+    $(function() {
+        $("#btn_submit").on('click', function() {
+            var data = new FormData($(".ajax_form")[0]);
+            $.ajax({
+                type: 'POST',
+                dataType: 'html',
+                processData: false, // 告诉jquery不要处理数据
+                contentType: false, // 告诉jquery不要设置contentType
+                data: data,
+                url: '/fight',
+                success: function(html, textStatus, xhr) {
+                    $("#result").show();
+                    $("#html").html(html);
+                },
+                error: function(xhr, textStatus, errorThrown) {}
+            })
+        })
+    })
+</script>

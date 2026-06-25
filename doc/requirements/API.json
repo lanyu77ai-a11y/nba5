@@ -1,0 +1,55 @@
+{
+	"openapi": "3.0.3",
+	"info": {
+		"title": "单接口导入",
+		"version": "1.0.0"
+	},
+	"paths": {
+		"/aaaaaa/bbbbbb": {
+			"post": {
+				"tags": ["cccccc"],
+				"summary": "dddddd",
+				"operationId": "eeeeee",
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"required": ["username", "password","TEAM_USER_TOKEN":"58WBMQ-2d9e057a492e881c6cc637a4c176423f5f5bd7e8","TEAM_SERVER_PLATFORM":"dsty"],
+								"properties": {
+									"username": {
+										"type": "string",
+										"description": "用户名"
+									},
+									"password": {
+										"type": "string",
+										"description": "密码"
+									},
+									"TEAM_USER_TOKEN": {
+										"type": "string",
+										"description": "登录TOKEN"
+									},
+									"TEAM_SERVER_PLATFORM": {
+										"type": "string",
+										"description": "渠道"
+									}
+								}
+							}
+						},
+						"responses": {
+							"200": {
+								"description": "成功"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+##模块功能需要替换上面的json内容其中aaaaaa/bbbbbb  是控制器+方法
+##cccccc会告诉你具体放什么模块
+##dddddd是当前功能中文名称
+## 接口请求参数具体根据功能定义即可，但是每个接口都必须要包含参数TEAM_USER_TOKEN和TEAM_SERVER_PLATFORM

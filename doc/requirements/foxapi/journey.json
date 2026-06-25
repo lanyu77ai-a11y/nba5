@@ -1,0 +1,133 @@
+﻿{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "新版征程(Journey)接口",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/Journey/getJourneyList": {
+            "post": {
+                "tags": [
+                    "新版征程"
+                ],
+                "summary": "征程主界面",
+                "operationId": "JourneyGetJourneyList",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "TEAM_USER_TOKEN",
+                                    "TEAM_SERVER_PLATFORM"
+                                ],
+                                "properties": {
+                                    "TEAM_USER_TOKEN": {
+                                        "type": "string",
+                                        "description": "玩家登录Token"
+                                    },
+                                    "TEAM_SERVER_PLATFORM": {
+                                        "type": "string",
+                                        "description": "平台标识"
+                                    }
+                                }
+                            },
+                            "responses": {
+                                "200": {
+                                    "description": "成功"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/Journey/getLevelInfo": {
+            "post": {
+                "tags": [
+                    "新版征程"
+                ],
+                "summary": "关卡详情",
+                "operationId": "JourneyGetLevelInfo",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "TEAM_USER_TOKEN",
+                                    "TEAM_SERVER_PLATFORM",
+                                    "level_id"
+                                ],
+                                "properties": {
+                                    "TEAM_USER_TOKEN": {
+                                        "type": "string",
+                                        "description": "玩家登录Token"
+                                    },
+                                    "TEAM_SERVER_PLATFORM": {
+                                        "type": "string",
+                                        "description": "平台标识"
+                                    },
+                                    "level_id": {
+                                        "type": "integer",
+                                        "description": "关卡ID"
+                                    }
+                                }
+                            },
+                            "responses": {
+                                "200": {
+                                    "description": "成功"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/Journey/levelFight": {
+            "post": {
+                "tags": [
+                    "新版征程"
+                ],
+                "summary": "挑战关卡",
+                "operationId": "JourneyLevelFight",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "TEAM_USER_TOKEN",
+                                    "TEAM_SERVER_PLATFORM",
+                                    "level_id"
+                                ],
+                                "properties": {
+                                    "TEAM_USER_TOKEN": {
+                                        "type": "string",
+                                        "description": "玩家登录Token"
+                                    },
+                                    "TEAM_SERVER_PLATFORM": {
+                                        "type": "string",
+                                        "description": "平台标识"
+                                    },
+                                    "level_id": {
+                                        "type": "integer",
+                                        "description": "关卡ID"
+                                    }
+                                }
+                            },
+                            "responses": {
+                                "200": {
+                                    "description": "成功"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

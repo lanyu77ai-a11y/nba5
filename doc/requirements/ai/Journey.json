@@ -1,0 +1,52 @@
+{
+    "_id": "",
+    "_v": "1.0.0",
+    "name": "新版征程(Journey)接口文档",
+    "description": "NBA5 新版征程玩法后端API接口文档",
+    "items": [
+        {
+            "name": "征程主界面",
+            "request": {
+                "url": "http://YOUR_SERVER/web/index.php?c=Journey&a=getJourneyList",
+                "method": "GET",
+                "headers": [],
+                "params": [
+                    {"name": "user_token", "value": "xxx", "type": "string", "desc": "玩家登录Token"}
+                ]
+            },
+            "response": {
+                "json": "{\"status\":0,\"result\":{\"chapter_list\":[{\"chapter_id\":1,\"chapter_name\":\"2024 NBA\\u4e1c\\u90e8\\u51a0\\u519b\",\"chapter_type\":1,\"chapter_num\":1,\"is_unlock\":1,\"min_level_id\":1,\"max_level_id\":30}],\"current_chapter_id\":1,\"current_level_id\":1,\"energy\":100},\"server_time\":1719216000}"
+            }
+        },
+        {
+            "name": "关卡详情",
+            "request": {
+                "url": "http://YOUR_SERVER/web/index.php?c=Journey&a=getLevelInfo",
+                "method": "GET",
+                "headers": [],
+                "params": [
+                    {"name": "user_token", "value": "xxx", "type": "string", "desc": "玩家登录Token"},
+                    {"name": "level_id", "value": "1", "type": "int", "desc": "关卡ID"}
+                ]
+            },
+            "response": {
+                "json": "{\"status\":0,\"result\":{\"level_id\":1,\"chapter_id\":1,\"level_num\":1,\"npc_info\":{\"npc_lineup_info\":{\"ability\":50000,\"setting\":{\"offense_tactic\":1,\"defense_tactic\":101},\"list\":[]},\"recommended_power\":50000},\"reward_info\":[{\"type\":2,\"num\":100}],\"consumption\":[{\"type\":40,\"num\":10}],\"is_passed\":0,\"is_lock\":1},\"server_time\":1719216000}"
+            }
+        },
+        {
+            "name": "挑战关卡",
+            "request": {
+                "url": "http://YOUR_SERVER/web/index.php?c=Journey&a=levelFight",
+                "method": "POST",
+                "headers": [],
+                "params": [
+                    {"name": "user_token", "value": "xxx", "type": "string", "desc": "玩家登录Token"},
+                    {"name": "level_id", "value": "1", "type": "int", "desc": "关卡ID"}
+                ]
+            },
+            "response": {
+                "json": "{\"status\":0,\"result\":{\"is_win\":1,\"exchange\":[{\"type\":2,\"num\":100}],\"match_info\":{\"report_id\":\"xxxxxx\",\"host_score\":80,\"guest_score\":95,\"host_ability\":50000,\"guest_ability\":55000}},\"server_time\":1719216000}"
+            }
+        }
+    ]
+}
